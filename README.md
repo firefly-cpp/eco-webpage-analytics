@@ -139,8 +139,6 @@ This also prints a test coverage report for the backend.
 
 The tests are run automatically with GitHub Actions on every push and pull request.
 
-
-```
 ## 📄 Reference papers
 
 [1] A. K. Feroz, H. Zo, A. Chiravuri, Digital Transformation and Environmental Sustainability: A Review and Research Agenda, Sustainability 13 (3) (2021) 1530. https://doi.org/10.3390/su13031530
