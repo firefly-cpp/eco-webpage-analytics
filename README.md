@@ -134,6 +134,22 @@ The backend is covered by unit tests written with pytest for the REST API, the d
 pytest
 ```
 
+## 🗂️ Project structure
+
+```txt
+backend/
+├── app.py                                 → FastAPI backend (REST API)
+├── website_data_collection_engine.py      → Measurement of web pages with Playwright
+├── carbon_footprint_estimation_engine.py  → SWDM v4 carbon estimation and rating
+├── data/ember_yearly.csv                  → Ember yearly electricity data
+├── tests/                                 → Unit tests (pytest)
+└── requirements.txt
+frontend/
+└── src/views/                             → Vue.js dashboard
+docs/images/                               → Screenshots used in the README
+.github/workflows/tests.yml                → Continuous integration (GitHub Actions)
+```
+
 This also prints a test coverage report for the backend.
 
 The tests are run automatically with GitHub Actions on every push and pull request.
