@@ -10,9 +10,7 @@ EcoWeb - Transparent, standards-aligned estimation of the carbon footprint of we
   <img alt="Python 3.11" src="https://img.shields.io/badge/python-3.11-blue">
   <img alt="Vue.js 3" src="https://img.shields.io/badge/Vue.js-3-42b883">
   <img alt="SWDM v4" src="https://img.shields.io/badge/model-SWDM%20v4-2ea44f">
-  <a href="LICENSE">
-    <img alt="License: EUPL-1.2" src="https://img.shields.io/badge/license-EUPL--1.2-blue">
-  </a>
+  <img alt="DOI" src="https://img.shields.io/badge/DOI-TBD-lightgrey">
 </p>
 
 <p align="center">
@@ -92,18 +90,16 @@ playwright install chromium
 ### Frontend
 
 ```bash
-cd frontend
+cd ../frontend
 npm install
 ```
 
 ## 🚀 Usage
 
-### Running the dashboard
-
 Start the backend from the `backend` folder (with the virtual environment activated):
 
 ```bash
-uvicorn app:app --reload
+uvicorn app:app --reload --port 8000
 ```
 
 The backend runs on `http://127.0.0.1:8000`.
@@ -114,31 +110,24 @@ Start the frontend from the `frontend` folder:
 npm run serve
 ```
 
-Open `http://localhost:8080` in your browser, enter the URL of a web page, select the visitor and hosting locations and press **Analyze**.
+The dashboard is available at `http://localhost:8080`.
 
-### Using the API
+### Basic run example
 
-The backend exposes the following endpoints:
+1. Enter the URL of a web page, e.g. `https://www.tugraz.at/home`.
+2. Select the visitor location (e.g. Austria) and the hosting location (e.g. Canada).
+3. Press **Analyze**.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/locations` | List of available locations with their electricity carbon intensity and data year |
-| `POST` | `/api/analyze` | Measures a web page in all three scenarios and estimates its emissions |
-| `POST` | `/api/recalculate` | Recalculates the emissions of an existing measurement for other locations |
+After the analysis, the dashboard shows the estimated emissions, the carbon rating and the resource breakdown. The results of the three measurement scenarios can be displayed by selecting the **Initial Load**, **Full Scroll** or **Without Third Parties** tab.
 
-Example request:
-
-```bash
-curl -X POST http://127.0.0.1:8000/api/analyze \
-  -H "Content-Type: application/json" \
-  -d '{"url": "https://www.tugraz.at", "visitor_location": "AUT", "hosting_location": "CAN"}'
-```
-
-Locations are given as ISO 3 country codes (e.g. `AUT`, `DEU`, `CAN`) or `WORLD`. The interactive API documentation is available at `http://127.0.0.1:8000/docs`.
+<p align="center">
+  <img alt="EcoWeb dashboard (part 1)" width="800" src="docs/images/dashboard1.png">
+  <img alt="EcoWeb dashboard (part 2)" width="800" src="docs/images/dashboard2.png">
+</p>
 
 ## 🧪 Testing
 
-The backend is covered by unit tests written with pytest. Run them from the project root folder (with the virtual environment activated):
+The backend is covered by unit tests written with pytest for the REST API, the data collection engine and the carbon estimation engine. Run them from the project root folder (with the virtual environment activated):
 
 ```bash
 pytest
@@ -146,18 +135,9 @@ pytest
 
 This also prints a test coverage report for the backend.
 
-## 🗂️ Project structure
+The tests are run automatically with GitHub Actions on every push and pull request.
 
-```txt
-backend/
-├── app.py                                   → FastAPI backend (REST API)
-├── website_data_collection_engine.py        → Measurement of web pages with Playwright
-├── carbon_footprint_estimation_engine.py    → SWDM v4 carbon estimation and rating
-├── data/ember_yearly.csv                    → Ember yearly electricity data
-├── tests/                                   → Unit tests (pytest)
-└── requirements.txt
-frontend/
-└── src/views/DashboardView.vue              → Vue.js dashboard
+
 ```
 
 ## 📄 Reference papers
