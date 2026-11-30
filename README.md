@@ -40,7 +40,7 @@ The current version includes (but is not limited to) the following functions:
 - three measurement scenarios: initial load, full scroll and full scroll without third-party resources 🔄
 - measuring the potential savings of transcoding images to WebP (quality 80) 🖼️
 - estimating CO₂e emissions per visit and per 1,000 visits according to SWDM v4 🌱
-- separate electricity carbon intensities for the visitor and hosting location, based on Ember yearly electricity data 🌍
+- visitor- and hosting-specific electricity carbon intensities based on Ember data 🌍
 - breakdown of emissions into data-centre, network, user-device and embodied emissions 📊
 - digital carbon rating from A+ to F 🏷️
 - resource breakdown (images, JavaScript, CSS, other) and optimization recommendations 💡
@@ -65,20 +65,19 @@ cd eco-webpage-analytics
 
 Create and activate a virtual environment:
 
-```bash
-cd backend
-python3 -m venv .venv
-```
-
 Linux / macOS:
 
 ```bash
+cd backend
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
 Windows:
 
 ```bash
+cd backend
+python -m venv .venv
 .venv\Scripts\activate
 ```
 
