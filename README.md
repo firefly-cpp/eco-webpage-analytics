@@ -207,3 +207,7 @@ This software is distributed under the European Union Public Licence v. 1.2 (EUP
 ## Disclaimer
 
 This software is provided as-is, and there are no guarantees that it fits your purposes or that it is bug-free. The calculated values are estimates based on the SWDM v4 model and not direct measurements of energy consumption. Use it at your own risk!
+
+## 🎨 Credits
+
+Logo: [Magnific – Flaticon](https://www.flaticon.com/free-icons/energy-saving)

@@ -435,6 +435,11 @@
         </div>
       </div>
     </section>
+
+    <footer class="credits">
+      Logo: <a href="https://www.flaticon.com/free-icons/energy-saving" title="energy saving icons" target="_blank" rel="noopener">Energy saving icons created by Magnific - Flaticon</a>
+    </footer>
+
   </main>
 </template>
 
@@ -1008,6 +1013,23 @@ export default {
   margin-left: auto;
   margin-right: auto;
   box-sizing: border-box;
+}
+
+.credits {
+  margin-top: auto;
+  padding-top: 30px;
+  text-align: center;
+  font-size: 9px;
+  color: rgba(248, 250, 252, 0.5);
+}
+
+.credits a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.credits a:hover {
+  text-decoration: underline;
 }
 
 .hero {
